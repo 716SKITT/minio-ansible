@@ -1,0 +1,11 @@
+---
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: Reload systemd
+
+- name: Restart minio
+  ansible.builtin.systemd:
+    name: minio
+    state: restarted
+  listen: Restart minio

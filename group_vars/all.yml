@@ -1,0 +1,19 @@
+minio_root_user: "{{ lookup('env', 'MINIO_ROOT_USER') | default('minioadmin', true) }}"
+minio_root_password: "{{ lookup('env', 'MINIO_ROOT_PASSWORD') }}"
+
+minio_version: "{{ lookup('env', 'MINIO_VERSION') | default('20250312182924.0.0', true) }}"
+mc_version: "{{ lookup('env', 'MC_VERSION') | default('20250307193556.0.0', true) }}"
+
+nexus_base_url: "https://nexus.example.com/repository/minio-yum/"
+
+minio_user: minio-user
+minio_group: minio-user
+
+minio_api_port: 9000
+minio_console_port: 9001
+minio_erasure_code_parity: 2
+
+firewalld_minio_ports:
+  - "22/tcp"
+  - "9000/tcp"
+  - "9001/tcp"

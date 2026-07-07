@@ -1,0 +1,26 @@
+---
+- name: Allow MinIO API port in SELinux
+  community.general.seport:
+    ports: "{{ minio_api_port }}"
+    proto: tcp
+    setype: http_port_t
+    state: present
+
+- name: Allow MinIO Console port in SELinux
+  community.general.seport:
+    ports: "{{ minio_console_port }}"
+    proto: tcp
+    setype: http_port_t
+    state: present
+
+- name: Set SELinux file context on data directories
+  community.general.sefcontext:
+    target: "{{ item.path }}(/.*)?"
+    setype: var_t
+    state: present
+  loop: "{{ minio_disks }}"
+
+- name: Apply SELinux context
+  ansible.builtin.command: restorecon -Rv {{ item.path }}
+  changed_when: false
+  loop: "{{ minio_disks }}"

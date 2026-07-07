@@ -1,0 +1,14 @@
+---
+- name: Enable and start minio
+  ansible.builtin.systemd:
+    name: minio
+    enabled: true
+    state: started
+    daemon_reload: true
+
+- name: Wait for MinIO API to be ready
+  ansible.builtin.wait_for:
+    host: "{{ ansible_host }}"
+    port: "{{ minio_api_port }}"
+    delay: 5
+    timeout: 120

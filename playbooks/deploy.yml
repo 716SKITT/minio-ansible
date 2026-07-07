@@ -1,0 +1,6 @@
+---
+- name: Deploy MinIO clusters
+  hosts: minio
+  become: true
+  roles:
+    - minio

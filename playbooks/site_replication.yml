@@ -1,0 +1,39 @@
+---
+- name: Configure MinIO Site Replication
+  hosts: dc1-node1
+  become: true
+  vars:
+    dc1_url: "http://dc1-node1:{{ minio_api_port }}"
+    dc2_url: "http://dc2-node1:{{ minio_api_port }}"
+  tasks:
+    - name: Configure mc alias for DC1
+      ansible.builtin.command: >
+        mc alias set dc1 {{ dc1_url }}
+        {{ minio_root_user }} {{ minio_root_password }}
+      changed_when: false
+      no_log: true
+
+    - name: Configure mc alias for DC2
+      ansible.builtin.command: >
+        mc alias set dc2 {{ dc2_url }}
+        {{ minio_root_user }} {{ minio_root_password }}
+      changed_when: false
+      no_log: true
+
+    - name: Check if site replication is already configured
+      ansible.builtin.command: mc admin replicate info dc1
+      register: replicate_info
+      changed_when: false
+      failed_when: false
+
+    - name: Enable site replication
+      ansible.builtin.command: mc admin replicate add dc1 dc2
+      when: "'dc2' not in replicate_info.stdout"
+
+    - name: Show replication status
+      ansible.builtin.command: mc admin replicate info dc1
+      register: replicate_status
+      changed_when: false
+
+    - ansible.builtin.debug:
+        var: replicate_status.stdout_lines

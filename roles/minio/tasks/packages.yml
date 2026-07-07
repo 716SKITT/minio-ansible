@@ -1,0 +1,27 @@
+---
+- name: Install required system packages
+  ansible.builtin.dnf:
+    name:
+      - xfsprogs
+      - python3-firewall
+      - policycoreutils-python-utils
+    state: present
+
+- name: Add MinIO Nexus yum repository
+  ansible.builtin.yum_repository:
+    name: minio
+    description: MinIO RPM (Nexus)
+    baseurl: "{{ nexus_base_url }}"
+    enabled: true
+    gpgcheck: false
+
+- name: Install MinIO server
+  ansible.builtin.dnf:
+    name: "minio-{{ minio_version }}"
+    state: present
+  notify: Restart minio
+
+- name: Install mc client
+  ansible.builtin.dnf:
+    name: "mc-{{ mc_version }}"
+    state: present

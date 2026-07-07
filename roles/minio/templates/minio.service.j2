@@ -1,0 +1,22 @@
+[Unit]
+Description=MinIO Object Storage
+Documentation=https://min.io/docs/minio/linux/index.html
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User={{ minio_user }}
+Group={{ minio_group }}
+EnvironmentFile=/etc/minio/minio.env
+ExecStart=/usr/local/bin/minio server $MINIO_VOLUMES \
+  --address ":${MINIO_API_PORT}" \
+  --console-address ":${MINIO_CONSOLE_PORT}"
+Restart=always
+RestartSec=5
+LimitNOFILE=1048576
+TasksMax=infinity
+TimeoutStopSec=120
+SendSIGKILL=no
+
+[Install]
+WantedBy=multi-user.target

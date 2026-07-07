@@ -1,0 +1,2 @@
+minio_site_name: "dc1"
+minio_volumes: "http://dc1-node1:9000/data{1...2} http://dc1-node2:9000/data{1...2}"

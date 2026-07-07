@@ -1,0 +1,2 @@
+minio_erasure_code_parity: 2
+minio_prometheus_auth_type: "public"

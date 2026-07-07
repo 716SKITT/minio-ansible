@@ -1,0 +1,40 @@
+---
+- name: Create minio group
+  ansible.builtin.group:
+    name: "{{ minio_group }}"
+    system: true
+
+- name: Create minio user
+  ansible.builtin.user:
+    name: "{{ minio_user }}"
+    group: "{{ minio_group }}"
+    system: true
+    shell: /sbin/nologin
+    home: /var/lib/minio
+    create_home: false
+
+- name: Create minio config directory
+  ansible.builtin.file:
+    path: /etc/minio
+    state: directory
+    owner: root
+    group: "{{ minio_group }}"
+    mode: "0750"
+
+- name: Deploy minio environment file
+  ansible.builtin.template:
+    src: minio.env.j2
+    dest: /etc/minio/minio.env
+    owner: root
+    group: "{{ minio_group }}"
+    mode: "0640"
+  notify: Restart minio
+
+- name: Deploy minio systemd unit
+  ansible.builtin.template:
+    src: minio.service.j2
+    dest: /etc/systemd/system/minio.service
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart minio
