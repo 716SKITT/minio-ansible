@@ -29,11 +29,13 @@
     - name: Enable site replication
       ansible.builtin.command: mc admin replicate add dc1 dc2
       when: "'dc2' not in replicate_info.stdout"
+      changed_when: true
 
     - name: Show replication status
       ansible.builtin.command: mc admin replicate info dc1
       register: replicate_status
       changed_when: false
 
-    - ansible.builtin.debug:
+    - name: Show replication status output
+      ansible.builtin.debug:
         var: replicate_status.stdout_lines
