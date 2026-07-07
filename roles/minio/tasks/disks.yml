@@ -1,7 +1,7 @@
 ---
 - name: Check existing filesystems on disks
   ansible.builtin.command: blkid {{ item.dev }}
-  register: blkid_results
+  register: minio_blkid_results
   changed_when: false
   failed_when: false
   loop: "{{ minio_disks }}"
@@ -11,7 +11,7 @@
     fstype: xfs
     dev: "{{ item.item.dev }}"
     opts: "-f -L {{ item.item.path | basename }}"
-  loop: "{{ blkid_results.results }}"
+  loop: "{{ minio_blkid_results.results }}"
   when: item.stdout == ""
 
 - name: Create mount point directories
