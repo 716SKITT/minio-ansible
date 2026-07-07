@@ -1,18 +1,24 @@
 ---
-- import_tasks: packages.yml
+- name: Install packages
+  ansible.builtin.import_tasks: packages.yml
   tags: packages
 
-- import_tasks: install.yml
+- name: Create user, config and systemd unit
+  ansible.builtin.import_tasks: install.yml
   tags: install
 
-- import_tasks: disks.yml
+- name: Prepare and mount data disks
+  ansible.builtin.import_tasks: disks.yml
   tags: disks
 
-- import_tasks: firewall.yml
+- name: Configure firewalld
+  ansible.builtin.import_tasks: firewall.yml
   tags: firewall
 
-- import_tasks: selinux.yml
+- name: Configure SELinux
+  ansible.builtin.import_tasks: selinux.yml
   tags: selinux
 
-- import_tasks: service.yml
+- name: Enable and start the minio service
+  ansible.builtin.import_tasks: service.yml
   tags: service

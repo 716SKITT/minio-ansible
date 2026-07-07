@@ -1,5 +1,7 @@
 # minio-infra
 
+[![Lint](https://github.com/716SKITT/minio-ansible/actions/workflows/lint.yml/badge.svg)](https://github.com/716SKITT/minio-ansible/actions/workflows/lint.yml)
+
 Ansible role for deploying a fault-tolerant [MinIO](https://min.io/) cluster on bare-metal Red Hat hosts, with active-active georeplication between two data centers.
 
 ---
